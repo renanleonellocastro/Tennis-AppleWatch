@@ -4,6 +4,9 @@ import XCTest
 /// simulated workout recorder and a clean slate.
 @MainActor
 struct TennisApp {
+    /// Generous, because the first launch on a slow CI runner takes a while.
+    private static let timeout: TimeInterval = 30
+
     let app = XCUIApplication()
 
     func launch(_ arguments: [String] = []) {
@@ -13,18 +16,18 @@ struct TennisApp {
 
     func tap(_ identifier: String) {
         let element = app.descendants(matching: .any)[identifier].firstMatch
-        XCTAssertTrue(element.waitForExistence(timeout: 10), "missing \(identifier)")
+        XCTAssertTrue(element.waitForExistence(timeout: Self.timeout), "missing \(identifier)")
         element.tap()
     }
 
     func text(of identifier: String) -> String {
         let element = app.descendants(matching: .any)[identifier].firstMatch
-        XCTAssertTrue(element.waitForExistence(timeout: 10), "missing \(identifier)")
+        XCTAssertTrue(element.waitForExistence(timeout: Self.timeout), "missing \(identifier)")
         return element.label
     }
 
     func exists(_ identifier: String) -> Bool {
-        app.descendants(matching: .any)[identifier].firstMatch.waitForExistence(timeout: 10)
+        app.descendants(matching: .any)[identifier].firstMatch.waitForExistence(timeout: Self.timeout)
     }
 
     /// Opens the controls page, one swipe right of the score.
@@ -36,7 +39,7 @@ struct TennisApp {
     func confirm(_ identifier: String) {
         tap(identifier)
         let button = app.tables.buttons.firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 10), "no confirmation for \(identifier)")
+        XCTAssertTrue(button.waitForExistence(timeout: Self.timeout), "no confirmation for \(identifier)")
         button.tap()
     }
 }
