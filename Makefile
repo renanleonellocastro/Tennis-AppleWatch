@@ -7,7 +7,6 @@ VIEWER_REF ?= 1d982e9c1fdea54b524f74952cb5be92f5cc1a8a
 VIEWER_CLONE = .build/viewer-$(VIEWER_REF)
 VIEWER_DIR ?= $(VIEWER_CLONE)/viewer
 WATCH ?= $(shell scripts/watch_simulator.sh)
-CODECOV = .build/out/Products/Debug/codecov/Tennis.json
 MEASURED = TennisCore TennisShare TennisKit SourceRules
 CATALOGS = App/Resources/en.lproj/Localizable.strings $(filter-out App/Resources/en.lproj/%,$(wildcard App/Resources/*.lproj/Localizable.strings))
 XCODEBUILD = xcodebuild -project Tennis.xcodeproj -scheme Tennis -derivedDataPath .build/xcode CODE_SIGNING_ALLOWED=NO
@@ -20,7 +19,7 @@ unit:
 	swift test --enable-code-coverage
 
 coverage: unit
-	swift run -q source-rules coverage $(CODECOV) $(MEASURED)
+	swift run -q source-rules coverage "$$(swift test --show-codecov-path)" $(MEASURED)
 
 rules:
 	swift run -q source-rules functions Sources App/Sources
