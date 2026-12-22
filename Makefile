@@ -36,7 +36,7 @@ $(VIEWER_CLONE):
 
 viewer: $(if $(filter $(VIEWER_CLONE)/viewer,$(VIEWER_DIR)),$(VIEWER_CLONE))
 	swift run -q share-fixtures > .build/share-fixtures.json
-	SHARE_FIXTURES=$(CURDIR)/.build/share-fixtures.json VIEWER_DIR=$(abspath $(VIEWER_DIR)) node --test Tests/Viewer/
+	SHARE_FIXTURES=$(CURDIR)/.build/share-fixtures.json VIEWER_DIR=$(abspath $(VIEWER_DIR)) node --test Tests/Viewer/*.test.mjs
 
 project:
 	xcodegen generate
