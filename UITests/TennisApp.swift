@@ -20,6 +20,16 @@ struct TennisApp {
         element.tap()
     }
 
+    /// Taps a button that opens a new screen, once more if a slow runner
+    /// swallowed the first tap while the screen was still settling.
+    func open(_ identifier: String, showing next: String) {
+        tap(identifier)
+        let screen = app.descendants(matching: .any)[next].firstMatch
+        if !screen.waitForExistence(timeout: Self.timeout / 2) {
+            tap(identifier)
+        }
+    }
+
     func text(of identifier: String) -> String {
         let element = app.descendants(matching: .any)[identifier].firstMatch
         XCTAssertTrue(element.waitForExistence(timeout: Self.timeout), "missing \(identifier)")

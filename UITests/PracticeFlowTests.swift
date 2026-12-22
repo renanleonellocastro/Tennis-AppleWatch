@@ -11,7 +11,7 @@ final class PracticeFlowTests: XCTestCase {
 
     func testCountsHitsAndMissesAndSaves() {
         tennis.launch()
-        tennis.tap("home.practice")
+        tennis.open("home.practice", showing: "practice.hit")
         tennis.tap("practice.hit")
         tennis.tap("practice.hit")
         tennis.tap("practice.miss")

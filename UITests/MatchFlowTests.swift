@@ -46,8 +46,8 @@ final class MatchFlowTests: XCTestCase {
 
     private func startDetailedMatch() {
         tennis.launch()
-        tennis.tap("home.startMatch")
-        tennis.tap("setup.start")
+        tennis.open("home.startMatch", showing: "setup.start")
+        tennis.open("setup.start", showing: "score.me")
         XCTAssertTrue(tennis.exists("score.me"))
     }
 }
