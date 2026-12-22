@@ -5,7 +5,7 @@ import TennisKit
 /// How the point ended: one big tile for each ending, most common first.
 /// Under each one, who hit the last ball.
 struct EndingView: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
     let winner: Player
 
     var body: some View {

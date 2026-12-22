@@ -4,7 +4,7 @@ import TennisKit
 /// Corrections beyond the last entry: take back the game, or give it to a
 /// player.
 struct FixScoreView: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
     let done: () -> Void
     @Environment(\.dismiss) private var dismiss
 

@@ -4,7 +4,7 @@ import TennisKit
 
 /// The total and one line for each block, then save or discard.
 struct PracticeSummaryView: View {
-    let session: PracticeSession
+    @ObservedObject var session: PracticeSession
     let environment: AppEnvironment
     @State private var step = FinalStep.summary
 

@@ -2,7 +2,7 @@ name: Tennis
 options:
   bundleIdPrefix: io.github.renanleonellocastro
   deploymentTarget:
-    watchOS: "10.0"
+    watchOS: "9.0"
   createIntermediateGroups: true
 configFiles:
   Debug: Config/Tennis.xcconfig

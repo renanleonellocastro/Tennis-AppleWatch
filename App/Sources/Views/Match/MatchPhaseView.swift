@@ -3,7 +3,7 @@ import TennisKit
 
 /// The score, or the question of the ending screen while one is open.
 struct MatchPhaseView: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
 
     var body: some View {
         switch session.phase {

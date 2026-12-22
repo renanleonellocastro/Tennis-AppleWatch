@@ -1,5 +1,5 @@
 import Foundation
-import Observation
+import Combine
 import TennisCore
 import TennisShare
 
@@ -7,15 +7,14 @@ import TennisShare
 /// entries, keeps the clock, the activity and the stored copy in step, and
 /// hands the screen what to show.
 @MainActor
-@Observable
-public final class MatchSession {
+public final class MatchSession: ObservableObject {
     public let setup: MatchSetup
-    public private(set) var engine: MatchEngine
-    public private(set) var phase = MatchPhase.playing
-    public private(set) var notice: MatchNotice?
-    public private(set) var clock: MatchClock
-    private var motions: SetMotionTracker
-    @ObservationIgnored private let services: SessionServices
+    @Published public private(set) var engine: MatchEngine
+    @Published public private(set) var phase = MatchPhase.playing
+    @Published public private(set) var notice: MatchNotice?
+    @Published public private(set) var clock: MatchClock
+    @Published private var motions: SetMotionTracker
+    private let services: SessionServices
 
     public init(setup: MatchSetup, resuming saved: SavedMatch? = nil, services: SessionServices) {
         self.setup = setup
@@ -170,7 +169,8 @@ public final class MatchSession {
         let workout = await services.recorder.finish(metadata: ["TennisFinalScore": score])
         services.store.clear()
         let record = MatchRecord(setup: setup, tags: tags, log: engine.log, setMotions: motions.sets)
-        let snapshot = ShareSnapshot.match(record, activity: workout.totals, heartSeries: workout.heartSeries)
+        let snapshot = ShareSnapshot.match(
+            record, activity: workout.totals, heartSeries: workout.heartSeries, route: workout.route)
         return try? ShareLinkEncoder().link(for: snapshot, names: names, language: language)
     }
 

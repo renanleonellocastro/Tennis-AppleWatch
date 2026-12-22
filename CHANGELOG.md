@@ -24,4 +24,7 @@ The first version of Tennis for Apple Watch, a port of
   distance, laps per set and an optional GPS route.
 * The share link of the web report, the same format as the Garmin version,
   offered with the share sheet of the watch.
+* With GPS on, the share link carries where you stood on the court, so the
+  web report draws its court map.
+* Runs on watchOS 9 or newer: Apple Watch Series 4, SE, Ultra and later.
 * English, Portuguese, Spanish, French, German and Italian.

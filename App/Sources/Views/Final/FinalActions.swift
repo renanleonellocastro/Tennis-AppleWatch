@@ -3,7 +3,7 @@ import TennisKit
 
 /// Save, statistics, discard and back to the match.
 struct FinalActions: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
     let environment: AppEnvironment
     @Binding var step: FinalStep
 

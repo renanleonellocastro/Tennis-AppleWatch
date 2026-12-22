@@ -3,7 +3,7 @@ import TennisKit
 
 /// Undo, pause and end of a practice.
 struct PracticeControlsView: View {
-    let session: PracticeSession
+    @ObservedObject var session: PracticeSession
     let returnToCounters: () -> Void
 
     var body: some View {

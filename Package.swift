@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "Tennis",
-    platforms: [.macOS(.v14), .watchOS(.v10)],
+    platforms: [.macOS(.v14), .watchOS(.v9)],
     products: [
         .library(name: "TennisCore", targets: ["TennisCore"]),
         .library(name: "TennisShare", targets: ["TennisShare"]),

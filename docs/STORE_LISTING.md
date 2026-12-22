@@ -34,7 +34,8 @@ Answer **Data Not Collected**. The app has no server, no analytics and no
 third party code. Health data is read and written only in the user's own
 Apple Health, which Apple does not count as collection by the developer.
 A share link is made on the watch and sent by the user; it holds no
-identifier and no location.
+identifier and no location (court positions are in meters from the center
+of the court).
 
 ## Health and location usage texts
 
@@ -95,7 +96,8 @@ each block.
 
 Privacy: no accounts, no ads, no tracking. The app sends nothing anywhere.
 The match lives on your watch and in your own Apple Health. The report link
-carries the match inside the link itself and holds no location.
+carries the match inside the link itself; with GPS on it holds where you
+stood in meters on the court, never your location.
 
 Languages: English, Portuguese, Spanish, French, German and Italian.
 
@@ -163,8 +165,8 @@ de cada bloco.
 
 Privacidade: sem contas, sem anúncios, sem rastreamento. O app não envia
 nada para lugar nenhum. A partida fica no seu relógio e no seu app Saúde. O
-link do relatório leva a partida dentro do próprio link e não guarda
-localização.
+link do relatório leva a partida dentro do próprio link; com o GPS ligado
+ele guarda onde você ficou, em metros na quadra, nunca a sua localização.
 
 Idiomas: inglês, português, espanhol, francês, alemão e italiano.
 

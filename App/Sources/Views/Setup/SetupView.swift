@@ -5,7 +5,7 @@ import TennisKit
 /// The setup of a match: format, scoring of deuce, detail, first server and
 /// GPS. It opens with the last choices, so the next match is one tap away.
 struct SetupView: View {
-    let environment: AppEnvironment
+    @ObservedObject var environment: AppEnvironment
     @State private var setup = MatchSetup.standard
     @State private var usesLocation = false
 

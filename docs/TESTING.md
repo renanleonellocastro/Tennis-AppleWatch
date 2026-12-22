@@ -28,7 +28,9 @@ faults, undos and every ending, plus a practice, and prints their share
 links. A Node test decodes each link with `share.js` of the web report and
 rebuilds the report with `model.js`, then checks the score, the winner, all
 30 statistics, the point log, the heart rate series, the names and the
-language. The viewer is cloned at a pinned commit (`VIEWER_REF` in the
+language. Each match also carries a GPS route on a court turned to a
+different angle: the court track in the link must match, within a
+decimeter, what the viewer's own `fitToCourt` makes of the same route. The viewer is cloned at a pinned commit (`VIEWER_REF` in the
 `Makefile`), so a change in the viewer is a deliberate update.
 
 ## User interface tests (`UITests/`)
@@ -40,6 +42,11 @@ XCUITest on a watch simulator, with the simulated workout recorder
 * a fault, the second serve ball and undo;
 * end a match, save it and get the share link;
 * a practice: count, next block, end and save.
+
+CI runs them twice: on the oldest and on the newest watchOS simulator the
+runner has (`make test WATCH_RUNTIME=oldest`). Xcode 27 can no longer
+download watchOS 9 or 10 simulators, so the lowest runtime is tested on a
+real watch (see the release checklist).
 
 `ScreenshotTests` opens made up scenes (`-demo <scene>`) and writes the
 screenshots of `docs/images` when `make screenshots` asks for them.

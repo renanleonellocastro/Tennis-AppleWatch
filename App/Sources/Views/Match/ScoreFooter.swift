@@ -3,7 +3,7 @@ import TennisKit
 
 /// The fault button between the clock and the heart rate.
 struct ScoreFooter: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
 
     var body: some View {
         HStack {

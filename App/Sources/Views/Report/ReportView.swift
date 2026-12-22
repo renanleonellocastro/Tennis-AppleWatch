@@ -12,6 +12,6 @@ struct ReportView: View {
                 ReportPageView(page: page)
             }
         }
-        .tabViewStyle(.verticalPage)
+        .modifier(ReportPaging())
     }
 }

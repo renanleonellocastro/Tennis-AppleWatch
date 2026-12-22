@@ -4,7 +4,7 @@ import TennisKit
 
 /// The result with its actions.
 struct FinalSummary: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
     let environment: AppEnvironment
     @Binding var step: FinalStep
 

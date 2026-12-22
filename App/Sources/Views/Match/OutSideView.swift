@@ -4,7 +4,7 @@ import TennisKit
 
 /// Where a ball out went, seen by the player who hit it.
 struct OutSideView: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
     let winner: Player
 
     var body: some View {

@@ -10,6 +10,7 @@ public final class SimulatedWorkoutRecorder: WorkoutRecorder {
     public private(set) var isRunning = false
     public private(set) var laps = 0
     public private(set) var savedMetadata: [String: String]?
+    public private(set) var usesLocation = false
     public let heartRate: Int?
 
     public init(heartRate: Int? = 132) {
@@ -21,6 +22,7 @@ public final class SimulatedWorkoutRecorder: WorkoutRecorder {
     }
 
     public func start(usesLocation: Bool) async throws {
+        self.usesLocation = usesLocation
         isRunning = true
     }
 
@@ -43,7 +45,7 @@ public final class SimulatedWorkoutRecorder: WorkoutRecorder {
         let totals = ActivityTotals(start: Self.start, elapsedSeconds: 4_200, timerSeconds: 4_000, calories: 520,
                                     motion: motion, heart: heart)
         let series = (0..<60).map { HeartSample(secondsSinceStart: $0 * 60, beatsPerMinute: 110 + $0 % 40) }
-        return RecordedWorkout(totals: totals, heartSeries: series)
+        return RecordedWorkout(totals: totals, heartSeries: series, route: usesLocation ? SimulatedRoute.points : [])
     }
 
     public func discard() async {

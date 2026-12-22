@@ -1,17 +1,16 @@
 import Foundation
-import Observation
+import Combine
 import TennisCore
 import TennisShare
 
 /// A practice being recorded: free counters of hits and misses in blocks.
 @MainActor
-@Observable
-public final class PracticeSession {
-    public private(set) var log = PracticeLog()
-    public private(set) var clock = MatchClock()
-    public private(set) var isEnded = false
-    private var timeline = BlockTimeline()
-    @ObservationIgnored private let services: SessionServices
+public final class PracticeSession: ObservableObject {
+    @Published public private(set) var log = PracticeLog()
+    @Published public private(set) var clock = MatchClock()
+    @Published public private(set) var isEnded = false
+    @Published private var timeline = BlockTimeline()
+    private let services: SessionServices
 
     public init(services: SessionServices) {
         self.services = services
@@ -90,7 +89,8 @@ public final class PracticeSession {
         }
         let workout = await services.recorder.finish(metadata: [:])
         let blocks = timeline.records(for: log.closedBlocks)
-        let snapshot = ShareSnapshot.practice(blocks, activity: workout.totals, heartSeries: workout.heartSeries)
+        let snapshot = ShareSnapshot.practice(
+            blocks, activity: workout.totals, heartSeries: workout.heartSeries, route: workout.route)
         return try? ShareLinkEncoder().link(for: snapshot, names: names, language: language)
     }
 

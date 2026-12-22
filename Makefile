@@ -6,7 +6,8 @@ VIEWER_REPO ?= https://github.com/renanleonellocastro/Tennis.git
 VIEWER_REF ?= 1d982e9c1fdea54b524f74952cb5be92f5cc1a8a
 VIEWER_CLONE = .build/viewer-$(VIEWER_REF)
 VIEWER_DIR ?= $(VIEWER_CLONE)/viewer
-WATCH ?= $(shell scripts/watch_simulator.sh)
+WATCH_RUNTIME ?= newest
+DESTINATION ?= $(shell scripts/watch_simulator.sh $(WATCH_RUNTIME))
 MEASURED = TennisCore TennisShare TennisKit SourceRules
 CATALOGS = App/Resources/en.lproj/Localizable.strings $(filter-out App/Resources/en.lproj/%,$(wildcard App/Resources/*.lproj/Localizable.strings))
 XCODEBUILD = xcodebuild -project Tennis.xcodeproj -scheme Tennis -derivedDataPath .build/xcode CODE_SIGNING_ALLOWED=NO
@@ -15,8 +16,11 @@ XCODEBUILD = xcodebuild -project Tennis.xcodeproj -scheme Tennis -derivedDataPat
 
 check: coverage rules viewer
 
+# Raw profiles of an earlier build would be merged into the report, so each
+# run starts without them; serial tests keep the counters exact.
 unit:
-	swift test --enable-code-coverage
+	rm -f "$$(dirname "$$(swift test --show-codecov-path)")"/*.profraw
+	swift test --enable-code-coverage --disable-xctest --no-parallel
 
 coverage: unit
 	swift run -q source-rules coverage "$$(swift test --show-codecov-path)" $(MEASURED)
@@ -38,10 +42,10 @@ project:
 	xcodegen generate
 
 build: project
-	$(XCODEBUILD) -destination 'platform=watchOS Simulator,name=$(WATCH)' build
+	$(XCODEBUILD) -destination '$(DESTINATION)' build
 
 test: project
-	$(XCODEBUILD) -destination 'platform=watchOS Simulator,name=$(WATCH)' test
+	$(XCODEBUILD) -destination '$(DESTINATION)' test
 
 screenshots: project
 	scripts/screenshots.sh docs/images

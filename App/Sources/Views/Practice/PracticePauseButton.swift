@@ -3,7 +3,7 @@ import TennisKit
 
 /// Pause the practice, or resume it when paused.
 struct PracticePauseButton: View {
-    let session: PracticeSession
+    @ObservedObject var session: PracticeSession
     let after: () -> Void
 
     var body: some View {

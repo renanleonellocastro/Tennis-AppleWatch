@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Shows the screen of the current route.
 struct RootView: View {
-    @Bindable var environment: AppEnvironment
+    @ObservedObject var environment: AppEnvironment
 
     var body: some View {
         Group {

@@ -4,7 +4,7 @@ import TennisKit
 
 /// The counters of the open block: hit on the left, miss on the right.
 struct PracticeCounterView: View {
-    let session: PracticeSession
+    @ObservedObject var session: PracticeSession
 
     var body: some View {
         let block = session.log.openBlock

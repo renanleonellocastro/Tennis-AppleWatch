@@ -23,6 +23,8 @@ secret, certificate or team id is ever committed.
      calories, laps per set and, with GPS on, the route on the map;
    * Share report sends a link that opens the right report in a browser.
 4. Repeat a practice with two blocks.
+5. If you can, repeat a short match on an older watch (Series 4 to 8 or SE
+   on watchOS 9 or 10): the statistics pages turn side to side there.
 
 ## 3. App Store Connect
 

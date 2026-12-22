@@ -4,7 +4,7 @@ import TennisKit
 /// A practice: counters on one page, controls one swipe away, and the
 /// summary when it ends.
 struct PracticeView: View {
-    let session: PracticeSession
+    @ObservedObject var session: PracticeSession
     let environment: AppEnvironment
     @State private var page = MatchPage.score
 

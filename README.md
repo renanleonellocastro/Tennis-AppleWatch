@@ -12,7 +12,7 @@ send a full visual report of the match to your opponent with one link.
 
 [![CI](https://github.com/renanleonellocastro/Tennis-AppleWatch/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffaa00.svg)](LICENSE)
-[![watchOS](https://img.shields.io/badge/watchOS-%E2%89%A510-ff8800)](https://developer.apple.com/watchos/)
+[![watchOS](https://img.shields.io/badge/watchOS-%E2%89%A59-ff8800)](https://developer.apple.com/watchos/)
 [![Swift](https://img.shields.io/badge/Swift-6-ff5500)](https://swift.org)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-aaff00)](docs/QUALITY.md)
 [![Languages](https://img.shields.io/badge/languages-6-ff5500)](#-languages)
@@ -78,7 +78,8 @@ send a full visual report of the match to your opponent with one link.
   optional GPS route and a lap at each set, saved in Apple Health and the
   Fitness app.
 * 🔗 **Share in one tap**: the final screen offers the link of the web
-  report, ready to send from the watch by Messages or Mail.
+  report, ready to send from the watch by Messages or Mail. With GPS on,
+  the report also draws the map of where you stood on the court.
 * 🌍 **6 languages** following the watch: English, Português, Español,
   Français, Deutsch, Italiano.
 
@@ -110,8 +111,21 @@ The full guide is in [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 ## ⌚ Requirements
 
-Apple Watch with watchOS 10 or newer. The app is a standalone watch app:
-no iPhone app is needed. Version 1 is for singles.
+| | Minimum |
+|---|---|
+| watchOS | 9.0, the lowest version Xcode 27 builds for |
+| Apple Watch | Series 4 or newer, SE (every generation) and every Ultra |
+| iPhone | None for the app: it is a standalone watch app. The watch itself is set up with an iPhone, which for watchOS 9 means an iPhone 8 or newer on iOS 16 |
+
+A few extras need a newer watch and are skipped quietly on older ones:
+
+* the double tap gesture for **FAULT**: watchOS 11 on Series 9, Ultra 2 or
+  newer;
+* statistics pages turned up and down with the Digital Crown: watchOS 10;
+  on watchOS 9 they turn side to side;
+* GPS: any watch with GPS (every supported model has it).
+
+Version 1 is for singles.
 
 ## 🌍 Languages
 
@@ -133,7 +147,8 @@ no iPhone app is needed. Version 1 is for singles.
   rate, calories, steps and distance and to save workouts and routes. It
   asks for your location only when you turn GPS on.
 * **Share links carry no location.** A link holds the points, the score,
-  the times and the heart rate series, never GPS coordinates.
+  the times and the heart rate series. With GPS on it also holds where you
+  stood, in meters relative to the court, never GPS coordinates.
 
 ## 🛠 Build from source
 

@@ -3,7 +3,7 @@ import TennisKit
 
 /// The next block button between the clock and the heart rate.
 struct PracticeFooter: View {
-    let session: PracticeSession
+    @ObservedObject var session: PracticeSession
 
     var body: some View {
         HStack {

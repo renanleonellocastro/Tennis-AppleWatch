@@ -3,7 +3,7 @@ import TennisKit
 
 /// Save, discard or go on with the practice.
 struct PracticeSummaryActions: View {
-    let session: PracticeSession
+    @ObservedObject var session: PracticeSession
     let environment: AppEnvironment
     @Binding var step: FinalStep
 

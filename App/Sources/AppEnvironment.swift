@@ -1,15 +1,15 @@
+import Combine
 import Foundation
 import TennisKit
 
 /// The composition root: it picks the real edges on a watch and the
 /// simulated recorder for the user interface tests, then builds sessions.
 @MainActor
-@Observable
-final class AppEnvironment {
+final class AppEnvironment: ObservableObject {
     let services: SessionServices
     let preferences: any PreferenceStore
     let launch: LaunchOptions
-    var route = Route.home
+    @Published var route = Route.home
 
     init(services: SessionServices, preferences: any PreferenceStore, launch: LaunchOptions) {
         self.services = services

@@ -4,7 +4,7 @@ import TennisKit
 /// The controls one swipe away from the score: undo, pause, fix the score
 /// and end the match.
 struct MatchControlsView: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
     let returnToScore: () -> Void
 
     var body: some View {

@@ -15,12 +15,14 @@ struct FixtureWriter {
     func matchCase(_ config: MatchConfig, detail: DetailLevel, seed: UInt64) throws -> FixtureCase {
         var match = FixtureMatch(config: config, seed: seed)
         let engine = match.play()
-        let snapshot = ShareSnapshot.match(record(engine, detail: detail), activity: activity, heartSeries: heartSeries)
+        let route = FixtureRoute(seed: seed).points
+        let snapshot = matchSnapshot(engine, detail: detail, route: route)
         let fragment = try encoder.fragment(for: snapshot, names: ["Ana", "Bia"], language: "pt")
         return FixtureCase(
             name: "\(config.format)-\(seed)", fragment: fragment, names: ["Ana", "Bia"], language: "pt", kind: "match",
             score: ScoreText.of(engine.state), winner: engine.state.winner == .me ? "me" : "opponent",
-            statistics: engine.statistics.allCounts, entries: engine.log.count, heartSeries: rows(), blocks: nil)
+            statistics: engine.statistics.allCounts, entries: engine.log.count, heartSeries: rows(), blocks: nil,
+            route: route.map { [Double($0.secondsSinceStart), $0.latitude, $0.longitude] })
     }
 
     func practiceCase() throws -> FixtureCase {
@@ -32,7 +34,11 @@ struct FixtureWriter {
         return FixtureCase(
             name: "practice", fragment: fragment, names: ["Me", "Coach"], language: "en", kind: "practice",
             score: nil, winner: nil, statistics: nil, entries: nil, heartSeries: rows(),
-            blocks: [[8, 2, 300], [5, 5, 301]])
+            blocks: [[8, 2, 300], [5, 5, 301]], route: nil)
+    }
+
+    private func matchSnapshot(_ engine: MatchEngine, detail: DetailLevel, route: [RoutePoint]) -> ShareSnapshot {
+        ShareSnapshot.match(record(engine, detail: detail), activity: activity, heartSeries: heartSeries, route: route)
     }
 
     private func record(_ engine: MatchEngine, detail: DetailLevel) -> MatchRecord {

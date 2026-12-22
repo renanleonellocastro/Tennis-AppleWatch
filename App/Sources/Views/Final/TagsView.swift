@@ -4,7 +4,7 @@ import TennisKit
 
 /// The tags of a saved match, then the save itself.
 struct TagsView: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
     let environment: AppEnvironment
     @Binding var step: FinalStep
     @State private var tags = MatchTags()

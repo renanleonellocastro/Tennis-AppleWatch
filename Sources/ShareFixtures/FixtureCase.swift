@@ -11,4 +11,5 @@ struct FixtureCase: Encodable {
     let entries: Int?
     let heartSeries: [[Int]]
     let blocks: [[Int]]?
+    let route: [[Double]]?
 }

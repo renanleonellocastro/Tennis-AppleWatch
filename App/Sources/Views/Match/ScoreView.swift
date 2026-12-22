@@ -6,7 +6,7 @@ import TennisKit
 /// the screen for each player, and the fault button with clock and heart
 /// rate at the bottom.
 struct ScoreView: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
 
     var body: some View {
         let board = session.scoreboard

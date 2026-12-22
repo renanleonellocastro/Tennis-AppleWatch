@@ -4,7 +4,7 @@ import TennisKit
 /// A match: the score page, the controls one swipe to the left, the ending
 /// questions in detailed mode and the final score at the end.
 struct MatchView: View {
-    let session: MatchSession
+    @ObservedObject var session: MatchSession
     let environment: AppEnvironment
     @State private var page = MatchPage.score
 
