@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+Tennis.xcodeproj/
+DerivedData/
+Config/Local.xcconfig
+CLAUDE.md
+.DS_Store
+xcuserdata/

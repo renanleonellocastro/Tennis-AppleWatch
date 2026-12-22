@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Unit tests, coverage, rules and web report
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Select the newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - run: swift --version
+      - run: make check
+
+  watch:
+    name: Watch app and user interface tests (${{ matrix.runtime }} watchOS)
+    runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [oldest, newest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - run: brew install xcodegen
+      - name: Pick a watch simulator
+        run: |
+          DESTINATION="$(scripts/watch_simulator.sh ${{ matrix.runtime }})"
+          test -n "$DESTINATION"
+          echo "$DESTINATION"
+          echo "DESTINATION=$DESTINATION" >> "$GITHUB_ENV"
+      - run: make test
