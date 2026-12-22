@@ -79,8 +79,8 @@ final class HealthWorkoutRecorder: NSObject, WorkoutRecorder {
         let elapsed = startDate.map { Int(end.timeIntervalSince($0)) } ?? 0
         let totals = ActivityTotals(start: startDate, elapsedSeconds: elapsed, timerSeconds: Int(builder.elapsedTime),
                                     calories: statistics.calories, motion: statistics.motion, heart: statistics.heart)
-        let route = startDate.flatMap { route?.points(since: $0) } ?? []
-        return RecordedWorkout(totals: totals, heartSeries: heartSeries.samples, route: route)
+        let positions = startDate.flatMap { self.route?.points(since: $0) } ?? []
+        return RecordedWorkout(totals: totals, heartSeries: heartSeries.samples, route: positions)
     }
 
     private static let empty = RecordedWorkout(
