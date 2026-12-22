@@ -24,7 +24,8 @@ struct WordTests {
         let config = MatchConfig(format: .proSet, isNoAdvantage: true, firstServer: .opponent)
         let setup = MatchSetup(config: config, detail: .detailed)
         let word = SetupWord.pack(setup, tags: MatchTags(surface: .grass, kind: .friendly))
-        #expect(word == (1 | 3 << 4 | 1 << 7 | 1 << 8 | 1 << 9 | 3 << 10 | 2 << 12))
+        let parts: [Int] = [1, 3 << 4, 1 << 7, 1 << 8, 1 << 9, 3 << 10, 2 << 12]
+        #expect(word == parts.reduce(0, |))
         #expect(SetupWord.pack(.standard, tags: MatchTags()) == (1 | 1 << 8))
     }
 
